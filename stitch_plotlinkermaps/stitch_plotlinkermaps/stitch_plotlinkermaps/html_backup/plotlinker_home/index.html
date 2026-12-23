@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlotLinker — Find Your Plot Layout Association</title>
+  <title>PlotLinker â€” Find Your Plot Layout Association</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -101,7 +101,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="border-b border-border-subtle bg-surface">
       <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
         <!-- PlotLinker Logo -->
-        <a href="#home" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-green rounded-sm">
+        <a href="/" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-green rounded-sm">
           <span class="w-9 h-9 rounded-sm bg-navy-blue text-on-navy flex items-center justify-center shrink-0" aria-hidden="true">
             <span class="material-symbols-outlined text-[20px]">location_on</span>
           </span>
@@ -110,9 +110,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Desktop Navigation -->
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
-          <a href="#home" class="font-label text-label-lg text-navy-blue hover:text-emerald-green transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
-          <a href="#layout-map" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Find My Layout</a>
-          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Register Association</a>
+          <a href="/" class="font-label text-label-lg text-navy-blue hover:text-emerald-green transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="/plotlinker_find_my_layout/" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="/plotlinker_register_your_association/" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Register Association</a>
           <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
         </nav>
 
@@ -126,9 +126,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Mobile Navigation Drawer -->
       <nav id="mobile-nav" aria-label="Mobile navigation" hidden class="md:hidden border-t border-border-subtle bg-surface px-gutter-md py-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
-          <a href="#home" class="py-gutter-xs font-label text-label-lg text-navy-blue" data-design-text-token="label-lg">Home</a>
-          <a href="#layout-map" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Find My Layout</a>
-          <a href="#how-it-works" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Register Association</a>
+          <a href="/" class="py-gutter-xs font-label text-label-lg text-navy-blue" data-design-text-token="label-lg">Home</a>
+          <a href="/plotlinker_find_my_layout/" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="/plotlinker_register_your_association/" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Register Association</a>
           <a href="#contact" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Contact</a>
         </div>
       </nav>
@@ -146,12 +146,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
             <!-- COMPONENT: button-primary -->
-            <a href="#layout-map" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-navy-blue text-on-navy font-label text-label-lg hover:bg-navy-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-green transition-colors duration-state-change ease-state-change">
+            <a href="/plotlinker_find_my_layout/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-navy-blue text-on-navy font-label text-label-lg hover:bg-navy-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-green transition-colors duration-state-change ease-state-change">
               <span data-design-text-token="label-lg">Find My Layout</span>
             </a>
 
             <!-- COMPONENT: button-secondary -->
-            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-emerald-green text-on-emerald font-label text-label-lg hover:bg-emerald-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue transition-colors duration-state-change ease-state-change">
+            <a href="/plotlinker_register_your_association/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-emerald-green text-on-emerald font-label text-label-lg hover:bg-emerald-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue transition-colors duration-state-change ease-state-change">
               <span data-design-text-token="label-lg">Register Your Association</span>
             </a>
           </div>
@@ -287,9 +287,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Footer -->
     <footer id="contact" class="border-t border-border-subtle bg-surface">
       <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">© 2026 PlotLinker. Public Layout Directory.</span>
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Â© 2026 PlotLinker. Public Layout Directory.</span>
         <nav aria-label="Footer navigation" class="flex items-center gap-gutter-lg">
-          <a href="#how-it-works" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">About</a>
+          <a href="/plotlinker_register_your_association/" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">About</a>
           <a href="#contact" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Contact</a>
           <a href="#privacy" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Privacy Policy</a>
         </nav>
