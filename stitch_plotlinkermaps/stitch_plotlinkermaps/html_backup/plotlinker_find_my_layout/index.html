@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlotLinker Ã¢â‚¬â€ Find My Layout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#142B49',
+        'on-navy': '#FFFFFF',
+        'navy-tint': '#EBF1FF',
+        'navy-hover': '#1B314F',
+        'emerald-green': '#07845B',
+        'on-emerald': '#FFFFFF',
+        'emerald-tint': '#F4FFF6',
+        'emerald-hover': '#006C49',
+        'surface': '#FFFFFF',
+        'on-surface': '#142B49',
+        'surface-subtle': '#F2F0F3',
+        'on-surface-muted': '#44474E',
+        'border-subtle': '#E0E2EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    #leaflet-map {
+      background-color: #F2F0F3;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header (matches PlotLinkerHome.html shell) -->
+    <header class="border-b border-border-subtle bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
+        <!-- PlotLinker Logo -->
+        <a href="../plotlinker-home/PlotLinkerHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-green rounded-sm">
+          <span class="w-9 h-9 rounded-sm bg-navy-blue text-on-navy flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">location_on</span>
+          </span>
+          <span class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">PlotLinker</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../plotlinker-home/PlotLinkerHome.html" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="/plotlinker_find_my_layout/" class="font-label text-label-lg text-navy-blue hover:text-emerald-green transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="../plotlinker-register/RegisterAssociation.html" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Register Association</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border-subtle bg-surface text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" hidden class="md:hidden border-t border-border-subtle bg-surface px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../plotlinker-home/PlotLinkerHome.html" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Home</a>
+          <a href="/plotlinker_find_my_layout/" class="py-gutter-xs font-label text-label-lg text-navy-blue" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="../plotlinker-register/RegisterAssociation.html" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Register Association</a>
+          <a href="#contact" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="find-layout" class="flex-1">
+
+      <!-- Page Heading & Search Bar -->
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl pt-section-sm pb-gutter-lg md:pt-section-lg md:pb-gutter-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-navy-blue text-balance">Find Your Plot Layout</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">Explore mapped layouts and connect directly with associations and communities.</p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="w-full lg:w-96 flex flex-col gap-gutter-xs">
+            <label for="layout-search-input" class="font-label text-label-sm text-navy-blue" data-design-text-token="label-sm">
+              Search by layout name, village, or district
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="layout-search-input" type="search" placeholder="e.g., Greenwood, Mokila, Rangareddy" class="w-full rounded-sm border border-border-subtle bg-surface pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-emerald-green focus:ring-1 focus:ring-emerald-green">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Map & Information Card Section -->
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl pb-section-sm">
+        <div class="border border-border-subtle rounded-md bg-surface overflow-hidden">
+          <!-- Map Legend & Count Bar -->
+          <div class="px-gutter-md md:px-gutter-lg py-gutter-sm border-b border-border-subtle bg-surface-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-3 h-3 rounded-sm bg-emerald-green" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-navy-blue" data-design-text-token="label-sm">Registered Association</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-3 h-3 rounded-sm bg-navy-blue" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-navy-blue" data-design-text-token="label-sm">Provisional Community</span>
+              </div>
+            </div>
+            <span id="results-count" class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">4 approved layouts</span>
+          </div>
+
+          <!-- Split Map + Info Card -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px]">
+            <!-- OpenStreetMap + Leaflet Container -->
+            <div class="relative min-h-[420px] md:min-h-[540px] bg-surface-subtle">
+              <div id="leaflet-map" class="w-full h-full min-h-[420px] md:min-h-[540px]" aria-label="Interactive OpenStreetMap of approved plot layouts"></div>
+            </div>
+
+            <!-- Selected Layout Information Card -->
+            <aside class="border-t lg:border-t-0 lg:border-l border-border-subtle bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div id="layout-info-card" class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="info-listing-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-emerald-tint text-emerald-green font-label text-label-sm" data-design-text-token="label-sm">
+                    Registered Association
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Approved</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 id="info-layout-name" class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Greenwood Meadows</h2>
+                  <p id="info-association-name" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Greenwood Plot Owners Association</p>
+                </div>
+
+                <dl class="border-t border-b border-border-subtle py-gutter-md grid grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Village</dt>
+                    <dd id="info-village" class="font-body text-body-md text-navy-blue" data-design-text-token="body-md">Mokila</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">District</dt>
+                    <dd id="info-district" class="font-body text-body-md text-navy-blue" data-design-text-token="body-md">Rangareddy</dd>
+                  </div>
+                  <div class="col-span-2 flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Listing Type</dt>
+                    <dd id="info-listing-type" class="font-body text-body-md text-navy-blue" data-design-text-token="body-md">Registered Association</dd>
+                  </div>
+                  <div class="col-span-2 flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Contact Email</dt>
+                    <dd id="info-contact-email" class="font-mono text-mono-sm text-navy-blue" data-design-text-token="mono-sm">board@greenwoodplots.org</dd>
+                  </div>
+                </dl>
+
+                <!-- COMPONENT: button-with-icon -->
+                <a id="btn-email-association" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="mailto:board@greenwoodplots.org?subject=Plot%20Owner%20Enquiry%20-%20Greenwood%20Meadows" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-emerald-green text-on-emerald font-label text-label-lg hover:bg-emerald-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">Email Association</span>
+                </a>
+              </div>
+
+              <!-- Quick Directory List for Mobile / Keyboard Access -->
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Mapped layouts</span>
+                <div id="quick-layout-list" class="flex flex-col gap-gutter-xs"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Missing Layout Callout -->
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl pb-section-lg">
+        <div class="rounded-md bg-navy-tint border border-border-subtle p-gutter-lg md:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Can&#39;t find your layout?</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Invite your association or community to register on PlotLinker.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../plotlinker-register/RegisterAssociation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-navy-blue text-on-navy font-label text-label-lg hover:bg-navy-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-green transition-colors duration-state-change ease-state-change shrink-0">
+            <span data-design-text-token="label-lg">Register Your Association</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (matches PlotLinkerHome.html shell) -->
+    <footer id="contact" class="border-t border-border-subtle bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ã‚Â© 2026 PlotLinker. Public Layout Directory.</span>
+        <nav aria-label="Footer navigation" class="flex items-center gap-gutter-lg">
+          <a href="../plotlinker-home/PlotLinkerHome.html#how-it-works" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">About</a>
+          <a href="#contact" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Contact</a>
+          <a href="#privacy" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Privacy Policy</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const FALLBACK_LAYOUTS = [
+        {
+          id: 'greenwood-meadows',
+          layoutName: 'Greenwood Meadows',
+          associationName: 'Greenwood Plot Owners Association',
+          village: 'Mokila',
+          district: 'Rangareddy',
+          listingType: 'Registered Association',
+          contactEmail: 'board@greenwoodplots.org',
+          status: 'approved',
+          coordinates: [
+            [17.4485, 78.2110],
+            [17.4512, 78.2158],
+            [17.4470, 78.2182],
+            [17.4446, 78.2132]
+          ]
+        },
+        {
+          id: 'lakeview-enclave',
+          layoutName: 'Lakeview Enclave',
+          associationName: 'Lakeview Residents & Plot Welfare',
+          village: 'Shankarpally',
+          district: 'Rangareddy',
+          listingType: 'Provisional Community',
+          contactEmail: 'committee@lakeviewenclave.org',
+          status: 'approved',
+          coordinates: [
+            [17.4545, 78.2215],
+            [17.4578, 78.2262],
+            [17.4534, 78.2286],
+            [17.4508, 78.2238]
+          ]
+        },
+        {
+          id: 'cedar-ridge-plots',
+          layoutName: 'Cedar Ridge Plots',
+          associationName: 'Cedar Ridge Layout Association',
+          village: 'Kollur',
+          district: 'Sangareddy',
+          listingType: 'Registered Association',
+          contactEmail: 'hello@cedarridgeplots.org',
+          status: 'approved',
+          coordinates: [
+            [17.4418, 78.2220],
+            [17.4452, 78.2274],
+            [17.4404, 78.2295],
+            [17.4382, 78.2242]
+          ]
+        },
+        {
+          id: 'sunrise-valley',
+          layoutName: 'Sunrise Valley Phase II',
+          associationName: 'Sunrise Valley Plot Owners Community',
+          village: 'Tellapur',
+          district: 'Sangareddy',
+          listingType: 'Provisional Community',
+          contactEmail: 'info@sunrisevalleyplots.org',
+          status: 'approved',
+          coordinates: [
+            [17.4562, 78.2085],
+            [17.4590, 78.2130],
+            [17.4550, 78.2152],
+            [17.4526, 78.2104]
+          ]
+        }
+      ];
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileNav.hidden;
+          mobileNav.hidden = !isHidden;
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const searchInput = document.getElementById('layout-search-input');
+      const resultsCountEl = document.getElementById('results-count');
+      const quickListEl = document.getElementById('quick-layout-list');
+      const infoBadge = document.getElementById('info-listing-badge');
+      const infoLayoutName = document.getElementById('info-layout-name');
+      const infoAssocName = document.getElementById('info-association-name');
+      const infoVillage = document.getElementById('info-village');
+      const infoDistrict = document.getElementById('info-district');
+      const infoListingType = document.getElementById('info-listing-type');
+      const infoContactEmail = document.getElementById('info-contact-email');
+      const emailBtn = document.getElementById('btn-email-association');
+
+      let allLayouts = [];
+      let selectedId = null;
+      let map = null;
+      let polygonLayers = {};
+
+      function updateInfoCard(layout) {
+        if (!layout) return;
+        selectedId = layout.id;
+        const isRegistered = layout.listingType === 'Registered Association';
+
+        infoBadge.textContent = layout.listingType;
+        infoBadge.className = isRegistered
+          ? 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-emerald-tint text-emerald-green font-label text-label-sm'
+          : 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-navy-tint text-navy-blue font-label text-label-sm';
+
+        infoLayoutName.textContent = layout.layoutName;
+        infoAssocName.textContent = layout.associationName;
+        infoVillage.textContent = layout.village;
+        infoDistrict.textContent = layout.district;
+        infoListingType.textContent = layout.listingType;
+        infoContactEmail.textContent = layout.contactEmail;
+
+        const subject = encodeURIComponent(`Plot Owner Enquiry - ${layout.layoutName}`);
+        emailBtn.setAttribute('href', `mailto:${layout.contactEmail}?subject=${subject}`);
+
+        // Highlight selected polygon
+        Object.keys(polygonLayers).forEach(id => {
+          const layer = polygonLayers[id];
+          const item = allLayouts.find(l => l.id === id);
+          if (!item) return;
+          const reg = item.listingType === 'Registered Association';
+          const color = reg ? '#07845B' : '#142B49';
+          layer.setStyle({
+            color,
+            weight: id === selectedId ? 4 : 2,
+            fillColor: color,
+            fillOpacity: id === selectedId ? 0.34 : 0.18
+          });
+        });
+
+        // Highlight quick list item
+        document.querySelectorAll('[data-quick-id]').forEach(btn => {
+          if (btn.dataset.quickId === selectedId) {
+            btn.classList.add('bg-navy-tint', 'text-navy-blue');
+            btn.classList.remove('text-on-surface-muted');
+          } else {
+            btn.classList.remove('bg-navy-tint', 'text-navy-blue');
+            btn.classList.add('text-on-surface-muted');
+          }
+        });
+      }
+
+      function renderLayouts(filtered) {
+        if (map) {
+          Object.values(polygonLayers).forEach(l => map.removeLayer(l));
+        }
+        polygonLayers = {};
+        quickListEl.innerHTML = '';
+
+        resultsCountEl.textContent = `${filtered.length} approved ${filtered.length === 1 ? 'layout' : 'layouts'}`;
+
+        const boundsGroup = [];
+
+        filtered.forEach(layout => {
+          const isRegistered = layout.listingType === 'Registered Association';
+          const color = isRegistered ? '#07845B' : '#142B49';
+
+          if (map && typeof L !== 'undefined') {
+            const poly = L.polygon(layout.coordinates, {
+              color,
+              weight: 2.5,
+              fillColor: color,
+              fillOpacity: 0.20,
+              dashArray: isRegistered ? null : '6 4'
+            }).addTo(map);
+
+            poly.bindTooltip(layout.layoutName, { sticky: true });
+            poly.on('click', () => {
+              updateInfoCard(layout);
+            });
+            polygonLayers[layout.id] = poly;
+            boundsGroup.push(poly.getBounds());
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.quickId = layout.id;
+          btn.className = 'w-full text-left px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-muted hover:bg-surface-subtle flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+          btn.innerHTML = `
+            <span class="truncate">${layout.layoutName}</span>
+            <span class="font-mono text-mono-sm shrink-0">${layout.village}</span>
+          `;
+          btn.addEventListener('click', () => {
+            updateInfoCard(layout);
+            if (map && polygonLayers[layout.id]) {
+              map.fitBounds(polygonLayers[layout.id].getBounds(), { padding: [40, 40] });
+            }
+          });
+          quickListEl.appendChild(btn);
+        });
+
+        if (filtered.length > 0) {
+          const target = filtered.find(l => l.id === selectedId) || filtered[0];
+          updateInfoCard(target);
+          if (map && boundsGroup.length > 0) {
+            const combined = boundsGroup.reduce((acc, b) => acc.extend(b), L.latLngBounds(boundsGroup[0]));
+            map.fitBounds(combined, { padding: [36, 36] });
+          }
+        }
+      }
+
+      function initMapAndData(layouts) {
+        allLayouts = layouts.filter(l => l.status === 'approved');
+
+        if (typeof L !== 'undefined') {
+          map = L.map('leaflet-map', {
+            center: [17.4495, 78.2195],
+            zoom: 14,
+            zoomControl: true
+          });
+
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+          }).addTo(map);
+        }
+
+        renderLayouts(allLayouts);
+
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            if (!q) {
+              renderLayouts(allLayouts);
+              return;
+            }
+            const matched = allLayouts.filter(l =>
+              l.layoutName.toLowerCase().includes(q) ||
+              l.village.toLowerCase().includes(q) ||
+              l.district.toLowerCase().includes(q)
+            );
+            renderLayouts(matched);
+          });
+        }
+      }
+
+      // Load approved layouts from static JSON file with safe fallback for file:// / srcdoc
+      fetch('./layouts.json')
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(data => initMapAndData(data))
+        .catch(() => initMapAndData(FALLBACK_LAYOUTS));
+    })();
+  </script>
+
+
+</body></html>
