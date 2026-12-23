@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlotLinker â€” Register Your Association or Community</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#142B49',
+        'on-navy': '#FFFFFF',
+        'navy-tint': '#EBF1FF',
+        'navy-hover': '#1B314F',
+        'emerald-green': '#07845B',
+        'on-emerald': '#FFFFFF',
+        'emerald-tint': '#F4FFF6',
+        'emerald-hover': '#006C49',
+        'surface': '#FFFFFF',
+        'on-surface': '#142B49',
+        'surface-subtle': '#F2F0F3',
+        'on-surface-muted': '#44474E',
+        'border-subtle': '#E0E2EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header (matches PlotLinkerHome.html shell) -->
+    <header class="border-b border-border-subtle bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
+        <!-- PlotLinker Logo -->
+        <a href="../plotlinker-home/PlotLinkerHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-green rounded-sm">
+          <span class="w-9 h-9 rounded-sm bg-navy-blue text-on-navy flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">location_on</span>
+          </span>
+          <span class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">PlotLinker</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../plotlinker-home/PlotLinkerHome.html" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../plotlinker-home/PlotLinkerHome.html#layout-map" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="/plotlinker_register_your_association/" class="font-label text-label-lg text-navy-blue hover:text-emerald-green transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Register Association</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border-subtle bg-surface text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" hidden class="md:hidden border-t border-border-subtle bg-surface px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../plotlinker-home/PlotLinkerHome.html" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Home</a>
+          <a href="../plotlinker-home/PlotLinkerHome.html#layout-map" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="/plotlinker_register_your_association/" class="py-gutter-xs font-label text-label-lg text-navy-blue" data-design-text-token="label-lg">Register Association</a>
+          <a href="#contact" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="register" class="flex-1">
+
+      <!-- Page Hero Header -->
+      <section class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl pt-section-sm pb-gutter-xl md:pt-section-lg md:pb-section-sm">
+        <div class="flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center self-start gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-emerald-tint border border-border-subtle font-label text-label-sm text-emerald-green" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span>Register Your Association or Community</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-navy-blue text-balance">List Your Layout on PlotLinker</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-2xl text-pretty">Help plot owners discover and connect with your association or community.</p>
+        </div>
+      </section>
+
+      <!-- Registration Process Sections -->
+      <section class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl pb-section-lg flex flex-col gap-gutter-xl">
+
+        <!-- Section 1: Prepare Your Details -->
+        <article class="border border-border-subtle rounded-md bg-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-start gap-gutter-md border-b border-border-subtle pb-gutter-md">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-navy-tint text-navy-blue font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">01</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Prepare Your Details</h2>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Gather the following information and supporting documents before sending your registration email.</p>
+            </div>
+          </header>
+
+          <ol class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-gutter-sm">
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">1.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Association or Community Name (if not registered yet, mention proposed name)</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">2.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Layout Name</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">3.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Contact Person Name</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">4.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mobile Number</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">5.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Email Address</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">6.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">WhatsApp Number (optional)</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">7.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">State</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">8.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">District</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">9.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mandal</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">10.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Village</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">11.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Google Maps Location Link</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs border-b border-border-subtle">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">12.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Layout boundary details or layout plan</span>
+            </li>
+            <li class="flex items-baseline gap-gutter-sm py-gutter-xs md:col-span-2">
+              <span class="font-mono text-mono-sm text-emerald-green shrink-0" data-design-text-token="mono-sm">13.</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Association registration proof, if already registered</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Section 2: Registration Fee -->
+        <article class="border border-border-subtle rounded-md bg-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-start gap-gutter-md border-b border-border-subtle pb-gutter-md">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-tint text-emerald-green font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">02</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Registration Fee</h2>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">One-time verification and public map listing fee via direct UPI transfer.</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-gutter-lg items-stretch">
+            <div class="rounded-md bg-navy-tint border border-border-subtle p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-navy-blue uppercase" data-design-text-token="label-sm">Registration and map listing fee</span>
+                <p class="font-headline text-headline-lg text-navy-blue tabular-nums" data-design-text-token="headline-lg">INR 5999</p>
+              </div>
+              <div class="pt-gutter-md border-t border-border-subtle flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Payment method</span>
+                <span class="font-label text-label-lg text-navy-blue" data-design-text-token="label-lg">UPI transfer</span>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-subtle border border-border-subtle p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">UPI ID</span>
+                <div class="inline-flex items-center self-start px-gutter-md py-gutter-xs rounded-sm bg-surface border border-border-subtle">
+                  <span class="font-mono text-mono-sm text-navy-blue" data-design-text-token="mono-sm">plotlinker@upi</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-navy-blue" data-design-text-token="label-sm">Payment instructions</span>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                  Open any UPI app (Google Pay, PhonePe, Paytm, or BHIM), transfer INR 5999 to the UPI ID above, and save the 12-digit UPI transaction reference number (UTR).
+                </p>
+              </div>
+
+              <div class="flex items-start gap-gutter-sm pt-gutter-xs border-t border-border-subtle">
+                <span class="material-symbols-outlined text-[18px] text-emerald-green shrink-0" aria-hidden="true">receipt_long</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">UPI transaction reference number (UTR) and payment screenshot are required in your registration email.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 3: Send Registration Email -->
+        <article class="border border-border-subtle rounded-md bg-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-start gap-gutter-md border-b border-border-subtle pb-gutter-md">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-navy-tint text-navy-blue font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">03</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Send Registration Email</h2>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Send your registration details, supporting documents and payment reference to <span class="font-mono text-mono-sm text-navy-blue" data-design-text-token="mono-sm">[PLATFORM_ADMIN_EMAIL]</span>.
+              </p>
+            </div>
+          </header>
+
+          <div class="rounded-md bg-emerald-tint border border-border-subtle p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-sm text-navy-blue" data-design-text-token="title-sm">Ready to submit?</span>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Clicking below opens your email app with all 13 fields prefilled. Please attach your layout plan, registration proof (if available), and UPI payment screenshot manually before sending.
+              </p>
+            </div>
+
+            <!-- COMPONENT: button-with-icon -->
+            <a id="btn-email-registration" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="mailto:admin@plotlinker.org" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-emerald-green text-on-emerald font-label text-label-lg hover:bg-emerald-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg">Email Registration Details</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Section 4: Review Process -->
+        <article class="border border-border-subtle rounded-md bg-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-start gap-gutter-md border-b border-border-subtle pb-gutter-md">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-tint text-emerald-green font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">04</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Review Process</h2>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Every submission is manually checked before appearing on the public map.</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Step 1 -->
+            <div class="rounded-md bg-surface-subtle border border-border-subtle p-gutter-md flex flex-col gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy-blue text-on-navy font-mono text-mono-sm" data-design-text-token="mono-sm">1</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Submit registration and payment details.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="rounded-md bg-surface-subtle border border-border-subtle p-gutter-md flex flex-col gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy-blue text-on-navy font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">PlotLinker reviews the submitted information.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="rounded-md bg-surface-subtle border border-border-subtle p-gutter-md flex flex-col gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-green text-on-emerald font-mono text-mono-sm" data-design-text-token="mono-sm">3</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Approved layouts are mapped and published.</p>
+            </div>
+          </div>
+
+          <div role="note" class="rounded-sm bg-navy-blue text-on-navy px-gutter-lg py-gutter-md flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+            <p class="font-label text-label-lg" data-design-text-token="label-lg">Only approved associations and communities will appear on the public map.</p>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Footer (matches PlotLinkerHome.html shell) -->
+    <footer id="contact" class="border-t border-border-subtle bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Â© 2026 PlotLinker. Public Layout Directory.</span>
+        <nav aria-label="Footer navigation" class="flex items-center gap-gutter-lg">
+          <a href="../plotlinker-home/PlotLinkerHome.html#how-it-works" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">About</a>
+          <a href="#contact" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Contact</a>
+          <a href="#privacy" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Privacy Policy</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileNav.hidden;
+          mobileNav.hidden = !isHidden;
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const emailBtn = document.getElementById('btn-email-registration');
+      if (emailBtn) {
+        const subject = encodeURIComponent('PlotLinker Layout Registration â€” [Layout Name]');
+        const body = encodeURIComponent(
+          [
+            'Hello PlotLinker Team,',
+            '',
+            'Please find our layout association registration details below:',
+            '',
+            '1. Association or Community Name (mention if not registered yet): ',
+            '2. Layout Name: ',
+            '3. Contact Person Name: ',
+            '4. Mobile Number: ',
+            '5. Email Address: ',
+            '6. WhatsApp Number (optional): ',
+            '7. State: ',
+            '8. District: ',
+            '9. Mandal: ',
+            '10. Village: ',
+            '11. Google Maps Location Link: ',
+            '12. Layout boundary details or layout plan: (Attached)',
+            '13. Association registration proof (if already registered): (Attached / Not registered yet)',
+            '',
+            '--- Payment Details (INR 5999 via UPI) ---',
+            'UPI Transaction Reference (UTR): ',
+            'Payment Date: ',
+            '',
+            '(Note: I have manually attached the layout plan, registration proof if applicable, and UPI payment screenshot.)'
+          ].join('\n')
+        );
+        emailBtn.setAttribute('href', `mailto:admin@plotlinker.org?subject=${subject}&body=${body}`);
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlotLinker ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Find Your Plot Layout Association</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#142B49',
+        'on-navy': '#FFFFFF',
+        'navy-tint': '#EBF1FF',
+        'navy-hover': '#1B314F',
+        'emerald-green': '#07845B',
+        'on-emerald': '#FFFFFF',
+        'emerald-tint': '#F4FFF6',
+        'emerald-hover': '#006C49',
+        'surface': '#FFFFFF',
+        'on-surface': '#142B49',
+        'surface-subtle': '#F2F0F3',
+        'on-surface-muted': '#44474E',
+        'border-subtle': '#E0E2EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-border-subtle bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
+        <!-- PlotLinker Logo -->
+        <a href="/" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-green rounded-sm">
+          <span class="w-9 h-9 rounded-sm bg-navy-blue text-on-navy flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">location_on</span>
+          </span>
+          <span class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">PlotLinker</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="/" class="font-label text-label-lg text-navy-blue hover:text-emerald-green transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="/plotlinker_find_my_layout/" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="/plotlinker_register_your_association/" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Register Association</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border-subtle bg-surface text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" hidden class="md:hidden border-t border-border-subtle bg-surface px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="/" class="py-gutter-xs font-label text-label-lg text-navy-blue" data-design-text-token="label-lg">Home</a>
+          <a href="/plotlinker_find_my_layout/" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Find My Layout</a>
+          <a href="/plotlinker_register_your_association/" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Register Association</a>
+          <a href="#contact" class="py-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-navy-blue" data-design-text-token="label-lg">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="home" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl pt-section-sm pb-section-sm md:pt-section-lg md:pb-section-sm">
+        <div class="max-w-2xl flex flex-col gap-gutter-lg">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-navy-blue text-balance">Find Your Plot Layout Association</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">Explore registered plotted layouts on the map and connect directly with your association.</p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="/plotlinker_find_my_layout/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-navy-blue text-on-navy font-label text-label-lg hover:bg-navy-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-green transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Find My Layout</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="/plotlinker_register_your_association/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-emerald-green text-on-emerald font-label text-label-lg hover:bg-emerald-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Register Your Association</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Public Layout Map Preview Section -->
+      <section id="layout-map" class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl pb-section-sm md:pb-section-lg">
+        <div class="border border-border-subtle rounded-md bg-surface overflow-hidden">
+          <!-- Map Preview Header Bar -->
+          <div class="px-gutter-md md:px-gutter-lg py-gutter-md border-b border-border-subtle bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-green shrink-0" aria-hidden="true"></span>
+              <h2 class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">
+                Find registered associations and communities near your plot.
+              </h2>
+            </div>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="btn-explore-map" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-emerald-green text-on-emerald font-label text-label-lg hover:bg-emerald-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span data-design-text-token="label-lg">Explore Layout Map</span>
+            </button>
+          </div>
+
+          <!-- Interactive Public Map Preview & Selected Association Card -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px]">
+            <div class="relative min-h-[320px] md:min-h-[420px] bg-surface-subtle overflow-hidden">
+              <img src="images/image_1.png" alt="Public map showing registered plotted-layout boundaries and associations" class="w-full h-full object-cover">
+
+              <!-- SVG Layout Boundaries & Pins -->
+              <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+                <!-- Greenwood Meadows Polygon -->
+                <polygon data-layout-id="greenwood" points="140,120 340,105 365,245 165,265" fill="#07845B" fill-opacity="0.20" stroke="#07845B" stroke-width="2.5" class="cursor-pointer"></polygon>
+                <!-- Lakeview Enclave Polygon -->
+                <polygon data-layout-id="lakeview" points="430,90 640,115 620,255 415,230" fill="#142B49" fill-opacity="0.16" stroke="#142B49" stroke-width="2.5" class="cursor-pointer"></polygon>
+                <!-- Cedar Ridge Plots Polygon -->
+                <polygon data-layout-id="cedar" points="250,285 470,275 495,395 270,405" fill="#07845B" fill-opacity="0.16" stroke="#07845B" stroke-width="2.5" class="cursor-pointer"></polygon>
+              </svg>
+
+              <!-- Interactive Map Pin Pills -->
+              <button type="button" data-pin-id="greenwood" class="absolute top-[36%] left-[22%] inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-emerald-green text-on-emerald font-label text-label-sm border border-surface">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-sm">Greenwood Meadows</span>
+              </button>
+
+              <button type="button" data-pin-id="lakeview" class="absolute top-[30%] left-[56%] inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-navy-blue text-on-navy font-label text-label-sm border border-surface">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-sm">Lakeview Enclave</span>
+              </button>
+
+              <button type="button" data-pin-id="cedar" class="hidden sm:inline-flex absolute bottom-[18%] left-[38%] items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-navy-blue text-on-navy font-label text-label-sm border border-surface">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-sm">Cedar Ridge Plots</span>
+              </button>
+            </div>
+
+            <!-- Public Layout Directory Preview Sidebar -->
+            <aside class="border-t lg:border-t-0 lg:border-l border-border-subtle bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-emerald-green uppercase" data-design-text-token="label-sm">Verified Layout</span>
+                  <span id="preview-plots-count" class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">142 plots</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 id="preview-layout-name" class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Greenwood Meadows</h3>
+                  <p id="preview-assoc-name" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Greenwood Plot Owners Association</p>
+                </div>
+
+                <div class="p-gutter-md rounded-sm bg-emerald-tint border border-border-subtle flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-navy-blue" data-design-text-token="label-sm">Direct Association Contact</span>
+                  <span id="preview-contact-email" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">board@greenwoodplots.org</span>
+                  <span id="preview-contact-phone" class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">+1 (555) 234-8910</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border-subtle">
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Select any pin on the map to inspect association contact details.</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- How PlotLinker Works Section -->
+      <section id="how-it-works" class="border-t border-border-subtle bg-surface-subtle">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-navy-blue" data-design-text-token="headline-lg">How PlotLinker Works</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Step 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border-subtle rounded-md p-gutter-lg h-full flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-navy-tint text-navy-blue font-mono text-mono-sm" data-design-text-token="mono-sm">1</span>
+                <h3 class="font-title text-title-sm text-navy-blue" data-design-text-token="title-sm">Step 1</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Associations submit their registration details.</p>
+              </div>
+            </article>
+
+            <!-- Step 2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border-subtle rounded-md p-gutter-lg h-full flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-tint text-emerald-green font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+                <h3 class="font-title text-title-sm text-navy-blue" data-design-text-token="title-sm">Step 2</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">PlotLinker verifies and maps approved layouts.</p>
+              </div>
+            </article>
+
+            <!-- Step 3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border-subtle rounded-md p-gutter-lg h-full flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-navy-tint text-navy-blue font-mono text-mono-sm" data-design-text-token="mono-sm">3</span>
+                <h3 class="font-title text-title-sm text-navy-blue" data-design-text-token="title-sm">Step 3</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Plot owners discover layouts and contact associations.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="border-t border-border-subtle bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â© 2026 PlotLinker. Public Layout Directory.</span>
+        <nav aria-label="Footer navigation" class="flex items-center gap-gutter-lg">
+          <a href="/plotlinker_register_your_association/" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">About</a>
+          <a href="#contact" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Contact</a>
+          <a href="#privacy" class="font-label text-label-sm text-on-surface-muted hover:text-navy-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Privacy Policy</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const LAYOUTS = {
+        greenwood: {
+          name: 'Greenwood Meadows',
+          assoc: 'Greenwood Plot Owners Association',
+          plots: '142 plots',
+          email: 'board@greenwoodplots.org',
+          phone: '+1 (555) 234-8910'
+        },
+        lakeview: {
+          name: 'Lakeview Enclave',
+          assoc: 'Lakeview Residents & Plot Welfare',
+          plots: '86 plots',
+          email: 'committee@lakeviewenclave.org',
+          phone: '+1 (555) 489-1120'
+        },
+        cedar: {
+          name: 'Cedar Ridge Plots',
+          assoc: 'Cedar Ridge Layout Association',
+          plots: '118 plots',
+          email: 'hello@cedarridgeplots.org',
+          phone: '+1 (555) 612-3044'
+        }
+      };
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileNav.hidden;
+          mobileNav.hidden = !isHidden;
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const nameEl = document.getElementById('preview-layout-name');
+      const assocEl = document.getElementById('preview-assoc-name');
+      const plotsEl = document.getElementById('preview-plots-count');
+      const emailEl = document.getElementById('preview-contact-email');
+      const phoneEl = document.getElementById('preview-contact-phone');
+
+      function selectLayout(id) {
+        const data = LAYOUTS[id];
+        if (!data) return;
+        nameEl.textContent = data.name;
+        assocEl.textContent = data.assoc;
+        plotsEl.textContent = data.plots;
+        emailEl.textContent = data.email;
+        phoneEl.textContent = data.phone;
+
+        document.querySelectorAll('[data-pin-id]').forEach(btn => {
+          if (btn.dataset.pinId === id) {
+            btn.classList.remove('bg-navy-blue', 'text-on-navy');
+            btn.classList.add('bg-emerald-green', 'text-on-emerald');
+          } else {
+            btn.classList.remove('bg-emerald-green', 'text-on-emerald');
+            btn.classList.add('bg-navy-blue', 'text-on-navy');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-pin-id]').forEach(btn => {
+        btn.addEventListener('click', () => selectLayout(btn.dataset.pinId));
+      });
+
+      document.querySelectorAll('[data-layout-id]').forEach(poly => {
+        poly.addEventListener('click', () => selectLayout(poly.dataset.layoutId));
+      });
+
+      const exploreBtn = document.getElementById('btn-explore-map');
+      if (exploreBtn) {
+        exploreBtn.addEventListener('click', () => selectLayout('lakeview'));
+      }
+    })();
+  </script>
+
+
+</body></html>
