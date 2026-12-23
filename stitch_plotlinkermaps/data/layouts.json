@@ -1,0 +1,100 @@
+[
+  {
+    "layout_id": "PL001",
+    "layout_name": "Sample Green Meadows Layout",
+    "association_name": "Sample Green Meadows Owners Association",
+    "listing_type": "registered_association",
+    "email": "association1@example.com",
+    "mobile": "9000000001",
+    "district": "Rangareddy",
+    "village": "Sample Village A",
+    "status": "approved",
+    "boundary": [
+      [
+        17.4401,
+        78.3501
+      ],
+      [
+        17.4405,
+        78.3505
+      ],
+      [
+        17.4398,
+        78.351
+      ],
+      [
+        17.4395,
+        78.3503
+      ]
+    ]
+  },
+  {
+    "layout_id": "PL002",
+    "layout_name": "Sample Sunrise Layout",
+    "association_name": "Sample Sunrise Plot Owners Community",
+    "listing_type": "provisional_community",
+    "email": "community2@example.com",
+    "mobile": "9000000002",
+    "district": "Sangareddy",
+    "village": "Sample Village B",
+    "status": "approved",
+    "boundary": [
+      [
+        17.448,
+        78.36
+      ],
+      [
+        17.4485,
+        78.3605
+      ],
+      [
+        17.4478,
+        78.361
+      ],
+      [
+        17.4474,
+        78.3602
+      ]
+    ]
+  },
+  {
+    "layout_id": "PL003",
+    "layout_name": "ELITE NEST LAYOUT",
+    "association_name": "ELITENESTS SOCIAL WELFARE ASSOCIATION",
+    "listing_type": "registered_association",
+    "email": "XXXX@gmail.com",
+    "district": "Sangareddy",
+    "village": "Nandigaon",
+    "status": "approved",
+    "boundary": [
+      [
+        17.513392377562994,
+        78.19769022158653
+      ],
+      [
+        17.513392377562994,
+        78.19686425678276
+      ],
+      [
+        17.512086768683773,
+        78.19686425678276
+      ],
+      [
+        17.5127356,
+        78.1979989
+      ],
+      [
+        17.5129013,
+        78.1991433
+      ],
+      [
+        17.5143524,
+        78.1995132
+      ],
+      [
+        17.5144011,
+        78.1990867
+      ]
+    ]
+  }
+]
